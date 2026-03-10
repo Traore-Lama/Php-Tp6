@@ -2,13 +2,13 @@
 
 class Guilde
 {
-    public $nom;
-    public $reputation;
-    public $membresMax;
-    public $membres = [];
+    public string $nom;
+    public int $reputation = 0; // Valeur initiale par défaut
+    public int $membresMax = 10; // Valeur initiale par défaut
+    public array $membres = [];
 
     // Recrute un personnage si la guilde n'est pas pleine et le personnage éligible
-    public function recruter($personnage) {
+    public function recruter(Personnage $personnage): string {
         if (count($this->membres) >= $this->membresMax) {
             return "La guilde « " . $this->nom . " » est complète. "
                 . $personnage->nom . " ne peut pas rejoindre.";
@@ -24,7 +24,7 @@ class Guilde
     }
 
     // Expulse un membre par son nom
-    public function expulser($nomPersonnage) {
+    public function expulser(string $nomPersonnage): string {
         foreach ($this->membres as $cle => $membre) {
             if ($membre->nom === $nomPersonnage) {
                 array_splice($this->membres, $cle, 1);
@@ -36,7 +36,7 @@ class Guilde
     }
 
     // Affiche la liste des membres avec leur présentation
-    public function afficherMembres() {
+    public function afficherMembres(): string {
         $nb       = count($this->membres);
         $resultat = "=== Guilde « " . $this->nom . " » — "
             . $nb . "/" . $this->membresMax . " membres ===<br>";
@@ -53,7 +53,7 @@ class Guilde
     }
 
     // Calcule le niveau moyen des membres
-    public function calculerNiveauMoyen() {
+    public function calculerNiveauMoyen(): float {
         if (empty($this->membres)) {
             return 0;
         }
@@ -67,7 +67,7 @@ class Guilde
     }
 
     // Augmente la réputation sans dépasser 100
-    public function gagnerReputation($points) {
+    public function gagnerReputation(int $points): string {
         if ($points <= 0) {
             return "Erreur : les points de réputation doivent être positifs.";
         }
