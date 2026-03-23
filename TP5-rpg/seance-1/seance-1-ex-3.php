@@ -1,4 +1,8 @@
 <?php
+
+use modeles\Guilde;
+use modeles\Personnage;
+
 require_once 'modeles/Personnage.php';
 require_once 'modeles/Guilde.php';
 

@@ -1,5 +1,6 @@
 <?php
 
+namespace modeles;
 class Personnage
 {
     public string $nom;
@@ -49,7 +50,8 @@ class Personnage
     }
 
     // Eligible à rejoindre une guilde si niveau >= 5
-    public function estEligible() {
+    public function estEligible()
+    {
         return $this->niveau >= 5;
     }
 }

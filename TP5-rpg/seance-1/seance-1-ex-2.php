@@ -1,4 +1,7 @@
 <?php
+
+use modeles\Inventaire;
+
 require_once 'modeles/Inventaire.php';
 
 // Inventaire de Gandalf : 3 emplacements

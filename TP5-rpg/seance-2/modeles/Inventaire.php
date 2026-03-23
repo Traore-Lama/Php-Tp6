@@ -6,23 +6,38 @@ class Inventaire
     public $emplacementsMax;
     public $objets = [];
 
+    public function __construct($proprietaire, $emplacementsMax = 10) {
+        if (empty(trim($proprietaire))) {
+            throw new Exception("Le propriétaire ne peut pas être vide.");
+        }
+        if (!is_int($emplacementsMax) || $emplacementsMax < 1) {
+            throw new Exception("Le nombre d'emplacements doit être un entier positif.");
+        }
+        $this->proprietaire    = trim($proprietaire);
+        $this->emplacementsMax = $emplacementsMax;
+    }
+
     // Retourne true si tous les emplacements sont occupés
-    public function estPlein() {
+    public function estPlein()
+    {
         return count($this->objets) >= $this->emplacementsMax;
     }
 
     // Retourne le nombre d'objets actuellement dans l'inventaire
-    public function compterObjets() {
+    public function compterObjets()
+    {
         return count($this->objets);
     }
 
     // BONUS — Vérifie si un objet est déjà présent
-    public function contient($nomObjet) {
+    public function contient($nomObjet)
+    {
         return in_array($nomObjet, $this->objets);
     }
 
     // Ajoute un objet si l'inventaire n'est pas plein (et sans doublon avec le bonus)
-    public function ajouterObjet($nomObjet) {
+    public function ajouterObjet($nomObjet)
+    {
         if ($this->estPlein()) {
             return "Inventaire plein ! Impossible d'ajouter « " . $nomObjet . " ».";
         }
@@ -37,7 +52,8 @@ class Inventaire
     }
 
     // Retire un objet par son nom
-    public function retirerObjet($nomObjet) {
+    public function retirerObjet($nomObjet)
+    {
         $cle = array_search($nomObjet, $this->objets);
 
         if ($cle === false) {
@@ -49,7 +65,8 @@ class Inventaire
     }
 
     // Affiche le contenu formaté de l'inventaire
-    public function afficherContenu() {
+    public function afficherContenu()
+    {
         $nbObjets = $this->compterObjets();
         $resultat = "Inventaire de " . $this->proprietaire
             . " (" . $nbObjets . "/" . $this->emplacementsMax . " emplacements)<br>";

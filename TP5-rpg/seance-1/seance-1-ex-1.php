@@ -1,5 +1,7 @@
 <?php
 
+use modeles\Personnage;
+
 require_once 'modeles/Personnage.php';
 
 $perso1 = new Personnage();
