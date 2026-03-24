@@ -2,11 +2,11 @@
 
 class Personnage
 {
-    private $nom;
-    private $classe;
-    private $niveau;
-    private $pointsDeVie;
-    private $pointsDeVieMax;
+    protected string $nom;
+    private string $classe;
+    protected int $niveau;
+    protected int $pointsDeVie;
+    protected int $pointsDeVieMax;
 
     public function __construct($nom, $classe, $niveau = 1, $pvMax = 100) {
         if (empty(trim($nom))) {

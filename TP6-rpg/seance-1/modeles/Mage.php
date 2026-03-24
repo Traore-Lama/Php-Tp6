@@ -1,0 +1,31 @@
+<?php
+
+require_once "Personnage.php";
+class Mage extends Personnage {
+    private int $mana;
+    private int $manaMax;
+
+    public function __construct(string $nom, int $niveau = 1, int $pvMax = 80, int $manaMax = 100) {
+        parent::__construct($nom, "Mage", $niveau, $pvMax);
+        if ($manaMax < 1) {
+            throw new Exception("Le mana max doit être au moins 1.");
+        }
+        $this->mana    = $manaMax;
+        $this->manaMax = $manaMax;
+    }
+
+    public function getMana(): int
+    {
+        return $this->mana;
+    }
+
+    public function getManaMax(): int
+    {
+        return $this->manaMax;
+    }
+
+    public function sePresenter()
+    {
+        return parent::sePresenter() . " — Mana : " . $this->mana . "/" . $this->manaMax;
+    }
+}
