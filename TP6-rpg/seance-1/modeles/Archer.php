@@ -36,11 +36,6 @@ class Archer extends Personnage {
         return $this->nom . " tire une flèche ! Flèches restantes : " . $this->fleches;
     }
 
-    public function sePresenter(): string
-    {
-        return parent::sePresenter() . " — Précision : " . $this->precision . " — Flèches : " . $this->fleches;
-    }
-
     public function calculerDegats(): int {
         return $this->precision * 3 + $this->niveau * 2;
     }
@@ -53,4 +48,15 @@ class Archer extends Personnage {
         return "🏹 " . $this->nom . " tire une flèche ! Dégâts : " . $this->calculerDegats()
             . " (reste : " . $this->fleches . " flèches)";
     }
+
+    public function getSpecialite(): string
+    {
+        return "Archer";
+    }
+
+    public function getDetails(): string {
+        return " Précision : " . $this->precision . " | Flèches : " . $this->fleches;
+    }
+
+
 }

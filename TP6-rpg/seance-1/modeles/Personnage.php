@@ -1,6 +1,6 @@
 <?php
 
-class Personnage
+abstract class Personnage
 {
     protected string $nom;
     private string $classe;
@@ -44,7 +44,7 @@ class Personnage
 
     // Méthodes métier
     public function sePresenter() {
-        return "[" . $this->classe . "] " . $this->nom
+        return "[" . $this->getSpecialite() . "] " . $this->nom
             . " — Niveau " . $this->niveau
             . " — PV : " . $this->pointsDeVie . "/" . $this->pointsDeVieMax;
     }
@@ -71,11 +71,9 @@ class Personnage
         return "🎉 " . $this->nom . " passe au niveau " . $this->niveau . " !";
     }
 
-    public function calculerDegats(): int{
-        return 5;
-    }
+    abstract public function calculerDegats(): int;
 
-    public function attaquer(): string {
-        return $this->nom . " attaque ! Dégâts : " . $this->calculerDegats();
-    }
+    abstract public function attaquer(): string;
+
+    abstract public function getSpecialite(): string;
 }
