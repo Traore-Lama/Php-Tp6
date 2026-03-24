@@ -21,4 +21,12 @@ class Guerrier extends Personnage {
         return parent::sePresenter() . " — Force : " . $this->force;
     }
 
+    public function calculerDegats(): int {
+        return $this->force * 2 + $this->niveau * 3;
+    }
+
+    public function attaquer(): string {
+        return "⚔️ " . $this->nom . " frappe avec son épée ! Dégâts : " . $this->calculerDegats();
+    }
+
 }

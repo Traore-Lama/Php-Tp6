@@ -40,4 +40,17 @@ class Archer extends Personnage {
     {
         return parent::sePresenter() . " — Précision : " . $this->precision . " — Flèches : " . $this->fleches;
     }
+
+    public function calculerDegats(): int {
+        return $this->precision * 3 + $this->niveau * 2;
+    }
+
+    public function attaquer(): string {
+        if ($this->fleches <= 0) {
+            return "❌ " . $this->nom . " n'a plus de flèches pour attaquer !";
+        }
+        $this->fleches--;
+        return "🏹 " . $this->nom . " tire une flèche ! Dégâts : " . $this->calculerDegats()
+            . " (reste : " . $this->fleches . " flèches)";
+    }
 }

@@ -28,4 +28,13 @@ class Mage extends Personnage {
     {
         return parent::sePresenter() . " — Mana : " . $this->mana . "/" . $this->manaMax;
     }
+
+    public function calculerDegats(): int {
+        return $this->mana * 1.5 + $this->niveau * 2;
+    }
+
+    public function attaquer(): string {
+        return "🔮 " . $this->nom . " lance un sort ! Dégâts : " . $this->calculerDegats();
+    }
+
 }

@@ -70,4 +70,12 @@ class Personnage
         $this->setPointsDeVie($this->pointsDeVieMax);
         return "🎉 " . $this->nom . " passe au niveau " . $this->niveau . " !";
     }
+
+    public function calculerDegats(): int{
+        return 5;
+    }
+
+    public function attaquer(): string {
+        return $this->nom . " attaque ! Dégâts : " . $this->calculerDegats();
+    }
 }
