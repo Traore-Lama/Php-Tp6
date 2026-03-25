@@ -1,5 +1,5 @@
 <?php
-require_once 'modeles/Monstre.php';
+require_once "Monstre.php";
 class Dragon extends Monstre {
 
     public function __construct() {

@@ -1,7 +1,7 @@
 <?php
 
-require_once 'modeles/Guerrier.php';
-require_once 'modeles/Dragon.php';
+require_once "modeles/Guerrier.php";
+require_once "modeles/Dragon.php";
 
 function affrontement(Personnage $personnage, Monstre $monstre): void {
     echo "Combat entre " . $personnage->getNom() . " et " . $monstre->getSpecialite() . " !<br>";
